@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f8fb">
+<title>国連演説マップ  |  1946–2026</title>
+<meta name="description" content="国連総会の一般討論演説で、どの国がどの国に何回言及したかを世界地図と年表でたどります。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23152e47'/%3E%3Cpath d='M2 22Q12 8 28 9M21 4L29 9L22 15' fill='none' stroke='%23ff6940' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="difference" data-mode="diff">
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3" stroke-width="2.3"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M9 12V4a1.6 1.6 0 0 1 3.2 0v6c.4-2.3 3-2.2 3.2.3.5-2.1 3.1-1.4 3.2 1 1.7-1.2 3 .3 2.6 2.3l-.9 4.7c-.5 2.4-2.3 3.2-4.5 3.2h-3.2c-1.5 0-2.8-.8-3.8-2L4 13.3c-1.4-2 1.1-3.4 2.6-2L9 14z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.6" d="M7 5v14m10-14v14" stroke-linecap="butt"/></symbol>
+</defs></svg>
+<header>
+ <div class="bar">
+ <div class="brand">
+ <svg class="mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><g transform="rotate(-24 22 22)" stroke="currentColor" stroke-width="1.7"><circle cx="22" cy="22" r="17.5"/><ellipse cx="22" cy="22" rx="9" ry="17.5"/><path d="M5 22H39M8 12Q22 16 36 12M8 32Q22 28 36 32"/></g><path d="M1.5 31Q16 10 39 10" stroke="#ef5a35" stroke-width="3"/><path fill="#ef5a35" d="m42.5 10-9-4.5.8 9z"/></svg>
+ <h1>国連演説マップ</h1><span class="brand-en">UN GENERAL DEBATE</span></div>
+ <div class="actions">
+ <div class="languages" role="group" aria-label="Language"><button id="ja" lang="ja">日本語</button><button id="en" lang="en">English</button></div><button id="about"><svg><use href="#info"/></svg>集計方法</button>
+ <button id="csv" title="選択国の言及・被言及・差分を全年度まとめて保存"><svg><use href="#download"/></svg>CSV<span>を保存</span></button></div>
+ </div>
+</header>
+<main>
+ <section class="stage" aria-label="世界地図">
+  <div class="directions">
+   <div class="switch" role="group" aria-label="言及の向き">
+    <button id="out" aria-pressed="false"><svg viewBox="0 0 30 18" aria-hidden="true"><circle cx="4" cy="9" r="3.5"/><path d="M11 9H28M23 4L28 9L23 14"/></svg>言及した</button>
+    <button id="in" aria-pressed="false"><svg viewBox="0 0 30 18" aria-hidden="true"><circle cx="4" cy="9" r="3.5"/><path d="M11 9H28M16 4L11 9L16 14"/></svg>言及された</button>
+    <button id="diff" aria-pressed="true"><svg viewBox="0 0 30 18" aria-hidden="true"><path stroke="#f25b35" d="M2 5H28M23 1L28 5L23 9"/><path class="backFlow" d="M28 13H2M7 9L2 13L7 17"/></svg>差分</button>
+   </div>
+   <div class="viewBar">
+    <div class="modes" role="group" id="modes">
+     <button id="flat" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2ZM8 3v15M16 6v15"/></svg><span>平面</span></button>
+     <button id="ball" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.7" ry="10"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/></svg><span>地球儀</span></button>
+    </div>
+    <label class="locMenu"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 16 0c0 5-8 12-8 12s-8-7-8-12Z"/><circle cx="12" cy="10" r="2.8"/></svg><span id="locName"></span><svg class="chev"><use href="#down"/></svg><select id="centerChoice"></select></label>
+   </div>
+  </div>
+  <div id="map">
+   <canvas id="draft" hidden aria-hidden="true"></canvas>
+   <svg id="atlas" tabindex="0" role="group" aria-label="演説での他国への言及を示すモルワイデ図法の世界地図"></svg>
+   <button id="bringBack" hidden></button>
+   <div id="tooltip" role="tooltip" hidden></div>
+  </div>
+  <div class="zoom">
+   <button id="plusZoom" title="拡大" aria-label="拡大"><svg><use href="#plus"/></svg></button>
+   <button id="minusZoom" title="縮小" aria-label="縮小"><svg><use href="#minus"/></svg></button>
+   <button id="resetZoom" title="全体を表示" aria-label="全体を表示"><svg><use href="#reset"/></svg></button>
+  </div>
+  <div class="hint"><svg><use href="#hand"/></svg><span id="tipLine"></span></div>
+  <div class="diffLegend">
+   <span><i class="out"></i>言及が多い</span>
+   <span><i class="in"></i>被言及が多い</span>
+   <span><i class="tie"></i>同数</span>
+   <span class="explain">国の濃さと線幅は合計、矢印の濃さは差</span>
+  </div>
+  <div class="legend">
+    <span><i class="key-origin"></i><span id="originKey">演説国</span></span>
+    <span><i class="key-target"></i><span id="otherKey">言及された国</span></span>
+    <span><svg viewBox="0 0 48 20"><path d="M1 6h35" stroke-width="1.5"/><path d="M1 15h35" stroke-width="4"/><path d="m35 2 10 4-10 4zm0 8 11 5-11 5z" stroke="none" fill="currentColor"/></svg>濃さ・線幅＝言及回数</span>
+  </div>
+ </section>
+ <aside>
+  <div class="country-top">
+   <div class="cap"><span id="selectedRole">選択した国・地域</span> <span id="yearTag"></span></div>
+   <button id="choose" aria-haspopup="dialog"><span id="speaker"></span><svg><use href="#down"/></svg></button>
+   <div class="metrics">
+    <div><div class="caption" id="countLabel">双方向の合計</div><b id="total">–</b> <span id="unitCount">回</span></div>
+    <div><div class="caption" id="peerLabel">相手国</div><b id="unique">–</b> <span id="unitPeers">か国・地域</span></div>
+   </div>
+  </div>
+  <div class="rank-head"><h2 id="rankTitle" aria-live="polite">相手国別の内訳</h2><button id="showCounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4"/></svg>言及一覧</button></div>
+  <div id="rank" aria-label="相手国別の内訳"></div>
+  <div id="context"></div>
+ </aside>
+ <section class="timeline" aria-label="時系列">
+  <div class="time-left">
+   <button id="run" title="再生" aria-label="再生"><svg><use href="#play"/></svg></button>
+   <div class="dates">
+    <div class="year-select"><button id="back" aria-label="前の年"><svg><use href="#prev"/></svg></button><span id="date"></span><button id="forward" aria-label="次の年"><svg><use href="#next"/></svg></button></div>
+    <div class="subcontrols"><button id="all" aria-pressed="true">全期間</button><button id="speed" title="再生速度を変更">1×</button></div>
+   </div>
+  </div>
+  <div class="timeline-body">
+   <div class="chart-head"><span id="chartTitle">年ごとの言及・被言及の合計</span><span class="missing-label"><i></i>演説データなし</span></div>
+   <div id="chart"><div id="columns"></div><div id="ticks"></div><div id="pointer"></div><div id="yearTip" hidden></div>
+   <input type="range" min="1946" max="2026" value="2026" step="1" id="scrub" aria-label="表示年"></div>
+  </div>
+ </section>
+</main>
+<dialog id="picker" aria-labelledby="pickTitle">
+ <div class="dialogTitle"><h2 id="pickTitle">国・地域を選択</h2><button data-close aria-label="閉じる"><svg><use href="#close"/></svg></button></div>
+ <div class="search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="国名・英語名・国コードで検索" autocomplete="off" aria-label="国名で検索"></div>
+ <div id="options"></div>
+</dialog>
+<dialog id="countDialog" aria-labelledby="countTitle">
+ <div class="dialogTitle">
+  <h2 id="countTitle">言及一覧</h2><button data-close aria-label="閉じる"><svg><use href="#close"/></svg></button>
+ </div>
+ <div class="countBar">
+  <label><span id="peerType">演説国</span><select id="peer" aria-label="相手国で絞り込み"></select></label>
+  <label id="directionFilter" hidden><span>向き</span><select id="filterDirection"><option value="both">双方向</option><option value="out">言及した</option><option value="in">言及された</option></select></label>
+  <label id="yearFilter"><span>年</span><select id="filterYear" aria-label="年で絞り込み"></select></label>
+  <div id="matchCount" role="status"></div>
+ </div>
+ <div id="tableWrap" tabindex="0" aria-label="年別の言及回数">
+  <table><thead><tr><th>年</th><th>演説国 → 言及先</th><th>言及回数</th><th>出典</th></tr></thead><tbody id="countBody"></tbody></table>
+ </div>
+ <div class="countFooter"><span id="sourceNote">出典は外部サイトで開きます。</span>
+ <div id="pager"><button id="prevPage" aria-label="前のページ"><svg><use href="#prev"/></svg></button><span id="pageCounter"></span><button id="nextPage" aria-label="次のページ"><svg><use href="#next"/></svg></button></div>
+ </div>
+</dialog>
+<dialog id="method" aria-labelledby="methodTitle">
+ <div class="dialogTitle"><h2 id="methodTitle">地図の見方と集計方法</h2><button data-close aria-label="閉じる"><svg><use href="#close"/></svg></button></div>
+ <article lang="ja">
+ <h3>初期選択国と地図の中心</h3>
+ <p>最初はアクセス元と推定した国を選び、首都を中央に表示します。URLの末尾に <code>?country=JPN</code> または <code>?country=JP</code> を付けると、日本を選んで開けます。国の選択画面にある3文字のコードも使えます。例として、<code>?country=TUV&amp;year=2000&amp;mode=diff</code> は2000年のツバルの差分を表示します。地図の中心だけを別に指定するには <code>&amp;center=atlantic</code> などを加えます。</p>
+ <p>平面図・地球儀ともにドラッグやスワイプで回転します。中心のメニューから自動、大西洋、太平洋、選択国、各国の首都を選べます。地球儀では裏側の国は隠れます。縁まで続く矢印は、裏側の国との言及関係です。国別の集計と言及一覧にはすべての相手国を含みます。</p>
+ <p>GitHub Pages（github.io）での自動判定は <a href="https://country.is/" target="_blank" rel="noreferrer">Country.is</a> にアクセス元のIPアドレスから国を推定するよう依頼します。アプリはIPアドレスを保存せず、GPSも使用しません。通信に失敗した場合や、ローカル版・非公開プレビューでは端末のタイムゾーンから国を推定し、不明な場合はツバルを選択し、大西洋を中心にします。VPNや端末の設定によっては、実際の国と異なることがあります。</p>
+ <p>首都は地図を開くときの基準点です。複数の首都がある場合などは代表的な首都または行政中心地を用います。演説や言及を示す点は国・地域の代表点です。</p>
+ <h3>矢印は演説国から、言及された国へ</h3>
+ <p>紺色の国とオレンジの丸が選択中の国です。地図上の同じ国か、その国名ラベルを押すたびに「言及した」→「言及された」→「差分」の順に切り替わります。最初は全期間の「差分」を表示します。</p>
+ <p>「言及した」では相手国をオレンジ、「言及された」では青で塗ります。国と島嶼国の点は、表示中の回数が多いほど濃くなります。色の濃さはその画面の最大値を基準に対数で調整します。時期をまたぐ比較には一覧の数値を使ってください。</p>
+ <p>「言及された」では、各国の演説から選択国の名前を数えます。例えばツバルが演説をしていない年でも、ほかの国の演説にツバルが登場すれば集計します。0回はその年に収録された演説の中で言及が見つからなかったことを示します。</p>
+ <p>国連総会の一般討論演説（首脳、外相、代表など）を対象に、英語のテキストで他国の名前が現れた回数を集計しています。同じ国を3回挙げれば3回です。発言の賛否や外交関係の強さは示しません。</p>
+ <p>線幅は表示中の最多回数を基準に、各国の回数に正比例します。年ごとに縮尺が変わるため、年をまたぐ比較には一覧の数字と下の棒グラフをご覧ください。全期間は収録年の合計です。再生は選択年から進み、最終年または全期間から始めると、「言及した」は最初の演説収録年から、「言及された」は最初に言及された年から再生します。「差分」はその早い方から始まります。</p>
+ <h3>差分の読み方</h3>
+ <p>選択国から相手国への言及を A、逆向きを B とします。線の太さは合計 A＋B に比例し、矢印はより多く言及した側から相手に向かいます。差 A−B が正ならオレンジ、負なら青、同数は矢印のない灰色の線です。双方とも0の相手は表示しません。</p>
+ <p>相手国は矢印と同じ色の系統で塗り、同数の場合は灰色にします。国の色は合計 A＋B が多いほど、矢印の色は差の絶対値 |A−B| が大きいほど濃くなります。それぞれ表示中の最大値を基準に対数で調整します。全期間では各方向をそれぞれ合計してから差を求めます。年表と国別の順位は双方向の合計です。</p>
+ <p>片方の演説が未収録の場合も、収録された言及をすべて数えます。線を押すと両方向の一覧が開きます。表で向きを絞り込めます。</p>
+ <h3>言及一覧と出典</h3>
+ <p>矢印にカーソルを合わせると、選択期間の言及回数を表示します。「差分」では両方向の回数と差も確認できます。矢印や順位表の行を押すと、年・演説国・言及先ごとの回数と出典が開きます。「言及一覧」ではすべての相手国を確認できます。</p>
+ <p>地図には集計値を収録しています。演説の内容を確認するには、各行の出典リンクから外部の資料を開いてください。</p>
+ <h3>データの範囲</h3>
+ <p>1946～2025年は Jankin・Baturo・Dasandi の <a href="https://doi.org/10.7910/DVN/0TJX8Y" target="_blank" rel="noopener noreferrer">UN General Debate Corpus</a> 第14版（CC0）の<a href="https://github.com/sayedjm/INFOMTALC_Transformers_Research/tree/4a809d525b1a51e627db498fa74325e0ca97dc06/data/speaker-data/UNGDC_1946-2025/TXT" target="_blank" rel="noopener noreferrer">公開コピー</a>から11,127件を集計しました。EU名義は除き、パレスチナ、聖座を含めました。2026年は<a href="https://gadebate.un.org/en/81/tuvalu" target="_blank" rel="noopener noreferrer">国連の第81会期サイト</a>の英文原稿124件と英語の自動文字起こし69件による暫定値です。原稿と実際の発言の相違や転記の誤りがあり得ます。</p>
+ <p>「データなし」は集計対象の演説が見つからなかった年です。発言がなかったとは限りません。</p>
+ <h3>CSVの内容</h3>
+ <p>どのモードから保存しても、選択国の全年度（1946～2026年）のデータが1つのCSVに入ります。年と相手国ごとに、言及・被言及の回数、合計、差（言及−被言及）、差の絶対値、双方の出典区分を記録します。</p>
+ <p>どちらかが相手に言及した組み合わせを出力します。双方向とも言及がない年は、相手国が空欄の行を1行残します。演説が未収録の場合、その側の回数は0、出典区分は <code>missing</code> です。未収録の演説で言及がなかったとは限りません。</p>
+ <h3>数え方と限界</h3>
+ <p>正式名・通称・一部の略称と旧称を辞書で照合し、重なる場合は最も長い名前を優先します。例えば South Sudan は南スーダンとして1回だけ数え、スーダンには加えません。自国名や国籍形容詞、首都名のみの言及は除外します。Taiwan Strait のような一部の地理名称も辞書で除いています。人名との同形語や地名、演説の前後の紹介などによる誤検出や、綴りの違いによる見落としは残ります。</p>
+ <p>国境は現在の形を基にした参考表示です。旧ソ連や東ドイツなどは別の集計単位とし、代表点を使っています。小さな島国と旧国家は国名の検索からも選べます。国・地域の表示は法的地位についての立場を示すものではありません。</p>
+ <p class="credit">モルワイデ図法・正射図法　·　IANA　·　Natural Earth / World Atlas　·　D3　·　TopoJSON　·　flag-icons<br>独立した可視化プロジェクトです。国連の公式サイトではありません。<br><a href="THIRD_PARTY.txt" target="_blank" rel="noopener noreferrer">出典とライセンス</a>　·　<a href="D3-COMPONENT-NOTICES.txt" target="_blank" rel="noopener noreferrer">D3 追加表記</a></p>
+ </article>
+ <article lang="en">
+ <h3>Initial country and map center</h3>
+ <p>The map selects your estimated country and centers on its capital. To open Japan from anywhere, append <code>?country=JPN</code> or <code>?country=JP</code> to the URL. Three-letter codes appear in the country picker. For example, <code>?country=TUV&amp;year=2000&amp;mode=diff</code> shows Tuvalu in Difference mode in 2000. Add <code>&amp;center=atlantic</code> to set the map center separately.</p>
+ <p>Drag or swipe to rotate. Use the location menu to center on the Atlantic, Pacific, selected country or a capital. Choose Auto to return to the estimated country of access. In globe view, arrows to or from countries on the far side stop at the horizon. The ranking and annual counts still cover every country.</p>
+ <p>On GitHub Pages (github.io), Auto uses <a href="https://country.is/" target="_blank" rel="noreferrer">Country.is</a> to estimate the country from the connection’s IP address. The app does not store the IP or request GPS access. In local copies and previews, or when the lookup fails, the browser’s time zone is used. If the location is unknown, the map selects Tuvalu and centers on the Atlantic. VPNs and device settings can affect the estimate.</p>
+ <p>The view uses one capital or administrative center per country. Arrows connect representative points for countries and territories. These can differ from the capitals.</p>
+ <h3>Who mentions whom?</h3>
+ <p>Arrows point from the speaker to a country or territory named in the speech. Navy land and an orange pin mark your selection. Click it again to cycle through Outgoing, Incoming and Difference. The map opens in Difference mode with all years selected. Incoming mentions can occur before a country’s first speech.</p>
+ <p>Outgoing colors counterparts orange and Incoming colors them blue. Countries and island markers get darker with more mentions, on a logarithmic scale relative to the highest count in the view.</p>
+ <p>Every occurrence counts. Arrow thickness is proportional to the count within a view. The scale adjusts when the data change. Compare years using the numbers and timeline. All years adds up all recorded mentions. From the final year or the combined view, Play starts at the first speech or the first incoming mention.</p>
+ <h3>Reading the difference</h3>
+ <p>For each counterpart, A counts mentions made by the selected country and B counts mentions received. Line width is proportional to A + B. The arrow points from the country that made more mentions to the other. Orange means A − B is positive, blue means it is negative. A gray line without an arrowhead indicates a tie. Pairs with no mentions are omitted.</p>
+ <p>Countries follow the same orange, blue and gray categories as the lines. Darker land means a larger total A + B. Darker arrows indicate a larger absolute gap |A − B|. Each shade scale is logarithmic and relative to its own maximum in the current view. All years compares the two cumulative counts. Rankings and the timeline use the two-way total. Playback starts at the earlier of the first speech and first incoming mention.</p>
+ <p>Both directions count, even when only one side has a recorded speech. Click a line to see both directions and filter by speaker.</p>
+ <h3>Counts and sources</h3>
+ <p>Hover over an arrow for the number of mentions in the selected period. Difference shows both directions and the net balance. Click an arrow or a ranking entry for annual counts by speaker and country mentioned. Choose Mentions to see all counterparts.</p>
+ <p>The map contains counts only. Follow each row’s external source link to read the original material.</p>
+ <h3>Sources and coverage</h3>
+ <p>For 1946–2025, the map counts 11,127 speeches from a <a href="https://github.com/sayedjm/INFOMTALC_Transformers_Research/tree/4a809d525b1a51e627db498fa74325e0ca97dc06/data/speaker-data/UNGDC_1946-2025/TXT" target="_blank" rel="noopener noreferrer">public copy</a> of the <a href="https://doi.org/10.7910/DVN/0TJX8Y" target="_blank" rel="noopener noreferrer">UN General Debate Corpus</a>, version 14, by Jankin, Baturo and Dasandi (CC0). The EU is excluded. Palestine and the Holy See are included.</p>
+ <p>For 2026, provisional counts use 124 English statements and 69 automated English transcripts from the <a href="https://gadebate.un.org/en/81/tuvalu" target="_blank" rel="noopener noreferrer">81st General Debate</a>. Translations, transcripts and written statements may differ from the words spoken.</p>
+ <h3>CSV downloads</h3>
+ <p>All three modes download the same CSV for the selected country across all years (1946–2026). Each row reports outgoing and incoming counts for a year and counterpart, their total, the net count (outgoing minus incoming), the absolute difference and both source types. </p>
+ <p>The file includes pairs with a mention in either direction. Years without any mentions get one row with a blank counterpart. An unavailable speech contributes zero observed mentions and has source type <code>missing</code>. This does not establish that the speaker made no mentions.</p>
+ <h3>Counting rules</h3>
+ <p>We match names, variants and some abbreviations in the English texts. The longest match wins, so South Sudan counts once and does not also count as Sudan. Self-mentions, nationality adjectives and some geographic phrases are excluded. Names can be ambiguous and the dictionary may miss variants. The counts do not measure sentiment.</p>
+ <p>Current borders provide geographic context. Some historical states, including the Soviet Union and East Germany, are counted separately. Names, points and boundaries do not imply a position on legal status.</p>
+ <p class="credit">Mollweide and orthographic projections · Natural Earth / World Atlas · IANA · D3 · TopoJSON · flag-icons<br>This independent project is not an official UN service.<br><a href="THIRD_PARTY.txt" target="_blank" rel="noopener noreferrer">Sources and licenses</a> · <a href="D3-COMPONENT-NOTICES.txt" target="_blank" rel="noopener noreferrer">D3 component notices</a></p>
+ </article>
+</dialog>
+<script src="assets/d3.js"></script>
+<script src="assets/projection.js"></script>
+<script src="assets/topojson.js"></script>
+<script src="assets/world.js"></script>
+<script src="assets/flags.js"></script>
+<script src="assets/counts.js"></script>
+<script src="assets/centers.js"></script>
+<script src="assets/coarse.js"></script>
+<script src="language.js"></script>
+<script src="app.js"></script>
+</body></html>
